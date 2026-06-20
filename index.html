@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Anju ❤️</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* === VARIABLES === */
+        :root {
+            --pink-soft: #ffd1dc;
+            --rose-gold: #b76e79;
+            --purple-soft: #e0b0ff;
+            --gold: #d4af37;
+            --white: #ffffff;
+            --bg-dark: #0d0208;
+            --bg-plum: #2a0818;
+            
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        /* === RESET & BASE === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            width: 100%;
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--white);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* === TYPOGRAPHY === */
+        h1, h2, h3 { font-family: 'Cinzel', serif; font-weight: 600; }
+        .romantic-text { font-family: 'Great Vibes', cursive; font-weight: 400; }
+        
+        /* === BACKGROUND & CINEMATIC LIGHTING === */
+        .cinematic-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: radial-gradient(circle at 50% 50%, var(--bg-plum) 0%, var(--bg-dark) 100%);
+            z-index: -3;
+        }
+        
+        .glow-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -2;
+            opacity: 0.5;
+            animation: floatOrb 10s infinite alternate ease-in-out;
+        }
+        .orb-1 { top: -10%; left: -10%; width: 50vw; height: 50vw; background: radial-gradient(circle, rgba(183,110,121,0.3) 0%, transparent 70%); }
+        .orb-2 { bottom: -10%; right: -10%; width: 60vw; height: 60vw; background: radial-gradient(circle, rgba(224,176,255,0.2) 0%, transparent 70%); animation-delay: -5s; }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, 50px) scale(1.1); }
+        }
+
+        canvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; }
+
+        /* === LOADER === */
+        #loader {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: #050104;
+            display: flex; justify-content: center; align-items: center;
+            z-index: 9999;
+            transition: opacity 1.5s ease-in-out, visibility 1.5s ease-in-out;
+        }
+        .loader-text {
+            font-size: 2.5rem;
+            color: var(--pink-soft);
+            text-shadow: 0 0 20px rgba(255, 209, 220, 0.5);
+            opacity: 0;
+            animation: fadeInOut 3s forwards;
+        }
+        @keyframes fadeInOut {
+            0% { opacity: 0; transform: translateY(20px); }
+            30% { opacity: 1; transform: translateY(0); }
+            80% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(-20px); }
+        }
+
+        /* === MUSIC CONTROL === */
+        .music-btn {
+            position: fixed; bottom: 30px; right: 30px;
+            width: 50px; height: 50px;
+            border-radius: 50%;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            color: var(--white); font-size: 1.5rem;
+            display: flex; justify-content: center; align-items: center;
+            cursor: pointer; z-index: 100;
+            box-shadow: var(--glass-shadow);
+            transition: all 0.3s ease;
+        }
+        .music-btn:hover { transform: scale(1.1); background: rgba(255, 255, 255, 0.1); }
+
+        /* === LAYOUT & SECTIONS === */
+        section {
+            min-height: 100vh;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            padding: 5rem 2rem;
+            position: relative;
+        }
+        
+        .container {
+            max-width: 1200px; width: 100%; margin: 0 auto;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 3rem;
+            box-shadow: var(--glass-shadow);
+        }
+
+        /* Scroll Reveal Classes */
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 1s cubic-bezier(0.5, 0, 0, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* === HERO SECTION === */
+        #hero { text-align: center; }
+        #hero h1 {
+            font-size: 5vw;
+            color: var(--white);
+            margin-bottom: 1rem;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.3), 0 0 60px rgba(183, 110, 121, 0.4);
+            background: linear-gradient(to right, var(--pink-soft), var(--white), var(--gold));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        @media (max-width: 768px) { #hero h1 { font-size: 3rem; } }
+        
+        .date { font-size: 2rem; color: var(--gold); margin-bottom: 2rem; letter-spacing: 3px; }
+        .hero-message {
+            font-size: 1.2rem; line-height: 1.8; max-width: 800px; margin: 0 auto;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        /* === TIMELINE SECTION === */
+        .section-title {
+            text-align: center; font-size: 3rem; margin-bottom: 4rem;
+            color: var(--pink-soft);
+        }
+        .timeline { position: relative; max-width: 800px; margin: 0 auto; }
+        .timeline::after {
+            content: ''; position: absolute; width: 2px; background: linear-gradient(to bottom, transparent, var(--rose-gold), transparent);
+            top: 0; bottom: 0; left: 50%; margin-left: -1px;
+        }
+        .timeline-item {
+            padding: 10px 40px; position: relative; background: inherit; width: 50%;
+        }
+        .timeline-item.left { left: 0; text-align: right; }
+        .timeline-item.right { left: 50%; }
+        .timeline-item::after {
+            content: ''; position: absolute; width: 16px; height: 16px; right: -8px;
+            background-color: var(--bg-dark); border: 3px solid var(--gold);
+            top: 20px; border-radius: 50%; z-index: 1; box-shadow: 0 0 10px var(--gold);
+        }
+        .timeline-item.right::after { left: -8px; }
+        .timeline-content { padding: 1.5rem; border-radius: 16px; display: inline-block; width: 100%; }
+        .timeline-content h3 { color: var(--rose-gold); margin-bottom: 0.5rem; }
+        
+        @media (max-width: 768px) {
+            .timeline::after { left: 31px; }
+            .timeline-item { width: 100%; padding-left: 70px; padding-right: 25px; text-align: left; }
+            .timeline-item.left { left: 0; }
+            .timeline-item.right { left: 0; }
+            .timeline-item::after { left: 23px; }
+            .timeline-item.left::after { left: 23px; }
+        }
+
+        /* === GALLERY SECTION === */
+        .gallery-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem; width: 100%;
+        }
+        .gallery-item {
+            position: relative; height: 350px; border-radius: 20px; overflow: hidden;
+            cursor: pointer; box-shadow: var(--glass-shadow);
+            background: linear-gradient(45deg, rgba(42,8,24,0.8), rgba(183,110,121,0.5));
+            display: flex; justify-content: center; align-items: center;
+        }
+        
+        .gallery-item::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.3); transition: background 0.4s ease;
+            z-index: 1;
+        }
+        .gallery-item:hover::before { background: rgba(0,0,0,0.1); }
+        
+        /* Fixed Image CSS */
+        .gallery-item img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            display: block; 
+            position: absolute;
+            top: 0; left: 0;
+            z-index: 0;
+        }
+        
+        .gallery-caption {
+            position: absolute; bottom: -50px; left: 0; width: 100%; text-align: center;
+            padding: 1.5rem; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: var(--white); font-family: 'Cinzel', serif; font-size: 1.2rem;
+            transition: bottom 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+            z-index: 2;
+        }
+        .gallery-item:hover .gallery-caption { bottom: 0; }
+        .gallery-item:hover { transform: translateY(-10px); box-shadow: 0 15px 40px rgba(183,110,121,0.4); transition: all 0.4s ease; }
+
+        /* === LOVE LETTER SECTION === */
+        .letter-container {
+            max-width: 800px; margin: 0 auto; text-align: center;
+            background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01));
+        }
+        .letter-title { font-size: 4rem; color: var(--pink-soft); margin-bottom: 2rem; }
+        .letter-content {
+            font-size: 2.2rem; line-height: 1.8; color: rgba(255, 255, 255, 0.9);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        /* === WISHES SECTION === */
+        .wishes-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; }
+        .wish-card {
+            background: var(--glass-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border); border-radius: 30px;
+            padding: 1rem 2rem; font-size: 1.2rem; color: var(--pink-soft);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            animation: float 4s infinite ease-in-out alternate;
+        }
+        .wish-card:nth-child(even) { animation-delay: 1s; animation-duration: 5s; }
+        .wish-card:nth-child(3n) { animation-delay: 2s; animation-duration: 4.5s; }
+        
+        @keyframes float {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-15px); }
+        }
+
+        /* === GIFT SECTION === */
+        #gift-section { text-align: center; }
+        .gift-box-container { position: relative; margin: 3rem auto; cursor: pointer; display: inline-block; }
+        .gift-icon { font-size: 8rem; filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.5)); transition: transform 0.3s ease; }
+        .gift-icon:hover { transform: scale(1.1) rotate(5deg); }
+        .gift-instruction { margin-top: 1rem; color: var(--purple-soft); font-style: italic; }
+        
+        .gift-message-content {
+            display: none; opacity: 0; transform: scale(0.8);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .gift-message-content.show {
+            display: block; opacity: 1; transform: scale(1);
+        }
+        .gift-message-content p { font-size: 1.8rem; line-height: 1.6; color: var(--pink-soft); }
+
+        /* === FINALE SECTION === */
+        #finale { text-align: center; justify-content: center; }
+        #finale h2 { font-size: 4vw; margin-bottom: 2rem; line-height: 1.4; color: var(--white); }
+        .finale-quotes p { font-size: 1.5rem; margin-bottom: 1.5rem; color: rgba(255, 255, 255, 0.8); }
+        .signature { margin-top: 4rem; font-size: 3rem; color: var(--rose-gold); }
+
+        @media (max-width: 768px) {
+            #finale h2 { font-size: 2.2rem; }
+            .letter-content { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cinematic-bg"></div>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <canvas id="particleCanvas"></canvas>
+
+    <audio id="bgMusic" loop>
+        <source src="assets/our-song.mp3" type="audio/mpeg">
+    </audio>
+
+    <button class="music-btn" id="musicToggle" onclick="toggleMusic()">🔇</button>
+
+    <div id="loader">
+        <div class="loader-text romantic-text">A Special Surprise For Anju ❤️</div>
+    </div>
+
+    <main>
+        
+        <section id="hero" class="reveal">
+            <div class="container">
+                <h1>Happy Birthday, Anju ❤️</h1>
+                <div class="date">21 JUNE 🎂</div>
+                <p class="hero-message glass-card">
+                    Every moment with you makes life more beautiful. Your smile brightens every day, your presence brings peace to every heart, and your love makes every journey meaningful.
+                </p>
+            </div>
+        </section>
+
+        <section id="timeline" class="reveal">
+            <div class="container">
+                <h2 class="section-title">Our Beautiful Journey</h2>
+                <div class="timeline">
+                    <div class="timeline-item left">
+                        <div class="timeline-content glass-card">
+                            <h3>💕 First Meeting</h3>
+                            <p>The day my life changed forever.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item right">
+                        <div class="timeline-content glass-card">
+                            <h3>✨ First Conversation</h3>
+                            <p>When hours felt like mere seconds.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item left">
+                        <div class="timeline-content glass-card">
+                            <h3>💍 Engagement</h3>
+                            <p>A promise of forever together.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item right">
+                        <div class="timeline-content glass-card">
+                            <h3>👰 Wedding Day</h3>
+                            <p>The most magical day of my life.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item left">
+                        <div class="timeline-content glass-card">
+                            <h3>🏡 Beautiful Memories</h3>
+                            <p>Building a life filled with love, laughter, and joy.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item right">
+                        <div class="timeline-content glass-card">
+                            <h3>🎂 21 June</h3>
+                            <p>Celebrating the most precious person in my world.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery" class="reveal">
+            <div class="container">
+                <h2 class="section-title">Our Beautiful Memories ❤️</h2>
+
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="assets/first day.jpeg" alt="Favorite Memory">
+                        <div class="gallery-caption">Our First Special Moment 💕</div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="assets/special day.jpeg" alt="Beautiful Journey">
+                        <div class="gallery-caption">Beautiful Journey Together </div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="assets/wedding.jpeg" alt="Wedding Memory">
+                        <div class="gallery-caption">Our Wedding Day </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="letter" class="reveal">
+            <div class="container">
+                <div class="glass-card letter-container">
+                    <div class="letter-title romantic-text">Dear Anju ❤️</div>
+                    <div class="letter-content romantic-text">
+                        "Thank you for filling my life with love, happiness, care, and countless beautiful memories. Every day with you is a blessing, and every moment spent together becomes a memory I cherish forever. On your special day, I wish you endless happiness, good health, beautiful dreams, and a lifetime of smiles. You are truly the most beautiful part of my life."
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="wishes" class="reveal">
+            <div class="container">
+                <div class="wishes-container">
+                    <div class="wish-card">❤️ Endless Love</div>
+                    <div class="wish-card">🌹 Happiness Always</div>
+                    <div class="wish-card">✨ Dreams Come True</div>
+                    <div class="wish-card">💖 Forever Together</div>
+                    <div class="wish-card">🎂 Happy Birthday</div>
+                    <div class="wish-card">🥰 Best Wife Ever</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="gift" class="reveal">
+            <div class="container glass-card" style="max-width: 600px;">
+                <h2 class="section-title" style="margin-bottom: 1rem;">A Little Surprise</h2>
+                <div id="gift-section">
+                    <div class="gift-box-container" id="giftBoxBtn" onclick="openGift()">
+                        <div class="gift-icon">🎁</div>
+                        <div class="gift-instruction">Tap to open</div>
+                    </div>
+                    
+                    <div class="gift-message-content" id="giftMessage">
+                        <p class="romantic-text">
+                            "Today is all about you. May your heart be filled with happiness, laughter, love, and beautiful memories. ❤️"
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="finale" class="reveal">
+            <div class="container">
+                <h2>Happy Birthday To The Most Beautiful Part Of My Life ❤️</h2>
+                <div class="finale-quotes">
+                    <p>"You are my today, my tomorrow, and my forever."</p>
+                    <p>"May your life always be filled with happiness, love, success, and countless reasons to smile."</p>
+                </div>
+                <div class="signature romantic-text">
+                    With All My Love,<br>Mahendra ❤️
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // --- 1. LOADER LOGIC ---
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const loader = document.getElementById('loader');
+                loader.style.opacity = '0';
+                setTimeout(() => {
+                    loader.style.visibility = 'hidden';
+                    triggerConfetti(); // Fire initial confetti celebration
+                }, 1500);
+            }, 3000);
+        });
+
+        // --- 2. MUSIC CONTROL ---
+        const bgMusic = document.getElementById('bgMusic');
+        const musicBtn = document.getElementById('musicToggle');
+        let isPlaying = false;
+
+        function toggleMusic() {
+            if (isPlaying) {
+                bgMusic.pause();
+                musicBtn.innerText = '🔇';
+            } else {
+                bgMusic.play().catch(e => console.log("Audio play blocked by browser. User interaction needed."));
+                musicBtn.innerText = '🔊';
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // --- 3. SCROLL REVEAL ---
+        const reveals = document.querySelectorAll('.reveal');
+        const observerOptions = { root: null, threshold: 0.15, rootMargin: "0px 0px -50px 0px" };
+        
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        reveals.forEach(reveal => observer.observe(reveal));
+
+        // --- 4. INTERACTIVE GIFT ---
+        function openGift() {
+            const giftBox = document.getElementById('giftBoxBtn');
+            const message = document.getElementById('giftMessage');
+            
+            // Hide box, show message
+            giftBox.style.display = 'none';
+            message.classList.add('show');
+            
+            // Burst of hearts and sparkles
+            burstParticles();
+        }
+
+        // --- 5. CINEMATIC CANVAS PARTICLE SYSTEM ---
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        let particlesArray = [];
+        
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        class Particle {
+            constructor(type, x, y) {
+                this.type = type; // 'heart', 'sparkle', 'confetti'
+                this.x = x || Math.random() * canvas.width;
+                this.y = y || (type === 'confetti' ? -50 : canvas.height + 50);
+                this.size = Math.random() * (type === 'heart' ? 20 : 5) + (type === 'heart' ? 10 : 2);
+                
+                // Speed & Movement
+                this.speedY = (type === 'confetti' ? Math.random() * 3 + 2 : (Math.random() * -1 - 0.5));
+                this.speedX = Math.random() * 2 - 1;
+                
+                this.angle = Math.random() * 360;
+                this.spin = Math.random() < 0.5 ? -1 : 1;
+                
+                this.opacity = type === 'confetti' ? 1 : Math.random() * 0.5 + 0.3;
+                
+                // Colors for confetti
+                const colors = ['#ffd1dc', '#b76e79', '#e0b0ff', '#d4af37', '#ffffff'];
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+            }
+
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX + Math.sin(this.angle) * 0.5; // sway effect
+                this.angle += 0.02;
+
+                // Fading effect for ambient hearts
+                if (this.type !== 'confetti') {
+                    if (this.y < canvas.height / 2) {
+                        this.opacity -= 0.002;
+                    }
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, this.opacity);
+                ctx.translate(this.x, this.y);
+                
+                if (this.type === 'heart') {
+                    ctx.font = `${this.size}px Arial`;
+                    ctx.fillText('❤️', -this.size/2, 0);
+                } else if (this.type === 'sparkle') {
+                    ctx.beginPath();
+                    ctx.arc(0, 0, this.size, 0, Math.PI * 2);
+                    ctx.fillStyle = '#ffffff';
+                    ctx.shadowBlur = 10;
+                    ctx.shadowColor = '#d4af37';
+                    ctx.fill();
+                } else if (this.type === 'confetti') {
+                    ctx.rotate((this.angle * this.spin * 180) / Math.PI);
+                    ctx.fillStyle = this.color;
+                    ctx.fillRect(-this.size/2, -this.size/2, this.size, this.size / 2);
+                }
+                
+                ctx.restore();
+            }
+        }
+
+        // Initialize Background Ambience (Hearts & Sparkles)
+        function initBackgroundParticles() {
+            for (let i = 0; i < 30; i++) {
+                particlesArray.push(new Particle('heart'));
+                particlesArray.push(new Particle('sparkle'));
+            }
+        }
+
+        // Add ambient particles continuously
+        setInterval(() => {
+            if(particlesArray.length < 100) {
+                particlesArray.push(new Particle(Math.random() > 0.3 ? 'sparkle' : 'heart'));
+            }
+        }, 800);
+
+        // Confetti trigger
+        function triggerConfetti() {
+            for (let i = 0; i < 150; i++) {
+                setTimeout(() => {
+                    particlesArray.push(new Particle('confetti', Math.random() * canvas.width, -50));
+                }, Math.random() * 2000);
+            }
+        }
+
+        // Gift burst trigger
+        function burstParticles() {
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+            for (let i = 0; i < 50; i++) {
+                let p = new Particle('heart', centerX, centerY);
+                p.speedY = (Math.random() - 0.5) * 10;
+                p.speedX = (Math.random() - 0.5) * 10;
+                p.opacity = 1;
+                particlesArray.push(p);
+                
+                let s = new Particle('sparkle', centerX, centerY);
+                s.speedY = (Math.random() - 0.5) * 15;
+                s.speedX = (Math.random() - 0.5) * 15;
+                s.opacity = 1;
+                particlesArray.push(s);
+            }
+        }
+
+        // Animation Loop
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+                particlesArray[i].draw();
+
+                // Remove dead particles
+                if (particlesArray[i].opacity <= 0 || particlesArray[i].y < -100 || particlesArray[i].y > canvas.height + 100) {
+                    particlesArray.splice(i, 1);
+                    i--;
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+
+        initBackgroundParticles();
+        animate();
+
+    </script>
+</body>
+</html>
